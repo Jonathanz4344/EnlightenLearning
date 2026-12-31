@@ -5,8 +5,8 @@
 // and on the same day as the practice's other sites:
 //   October 1 to October 31    Halloween
 //   November 1 to November 30  Thanksgiving
-//   December 1 to December 31  Christmas
-//   January 1 to January 14    New Year's
+//   December 1 to December 30  Christmas
+//   December 31 to January 14  New Year's
 //   Two weeks either side of Lunar New Year's day, never before January 15
 //                              Lunar New Year
 //   March 10 to March 17       St. Patrick's
@@ -60,6 +60,7 @@ const LUNAR_NEW_YEAR = {
 };
 
 const LUNAR_DAYS_EITHER_SIDE = 14;
+const NEW_YEAR_FIRST = "12-31";
 const NEW_YEAR_LAST = "01-14";
 
 const newYorkParts = new Intl.DateTimeFormat("en-US", {
@@ -102,8 +103,8 @@ export function zodiacFor(day) {
   return zodiacOf(day >= turns ? year : year - 1);
 }
 
-// The year New Year's is for: the one that has just begun, or looked at ahead
-// of time, the one that is coming.
+// The year New Year's is for: the one that has just begun, or on December 31
+// and looked at ahead of time, the one that is coming.
 export function newYearFor(day) {
   const year = Number(day.slice(0, 4));
   return day.slice(5) <= NEW_YEAR_LAST ? year : year + 1;
@@ -114,8 +115,8 @@ export function seasonFor(day) {
   const monthDay = day.slice(5);
   if (monthDay >= "10-01" && monthDay <= "10-31") return SEASONS.HALLOWEEN;
   if (monthDay >= "11-01" && monthDay <= "11-30") return SEASONS.THANKSGIVING;
-  if (monthDay >= "12-01" && monthDay <= "12-31") return SEASONS.CHRISTMAS;
-  if (monthDay <= NEW_YEAR_LAST) return SEASONS.NEW_YEAR;
+  if (monthDay >= NEW_YEAR_FIRST || monthDay <= NEW_YEAR_LAST) return SEASONS.NEW_YEAR;
+  if (monthDay >= "12-01") return SEASONS.CHRISTMAS;
   const lunar = lunarSeason(Number(day.slice(0, 4)));
   if (lunar && day >= lunar[0] && day <= lunar[1]) return SEASONS.LUNAR;
   if (monthDay >= "03-10" && monthDay <= "03-17") return SEASONS.ST_PATRICKS;
